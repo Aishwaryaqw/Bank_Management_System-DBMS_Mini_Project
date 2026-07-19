@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DBMS College Complaint & Issue Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="portal.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav">
+      <h1 class="logo">College Portal</h1>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#submit">Submit Issue</a></li>
+        <li><a href="#track">Track Status</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <section class="hero-content">
+      <h2>Report, Track & Resolve Campus Issues</h2>
+      <p>Secure, anonymous, and real‑time complaint management powered by a robust DBMS.</p>
+      <a href="#submit" class="cta-button">File a Complaint</a>
+    </section>
+  </header>
+
+  <section id="features" class="section">
+    <h2>Key Features</h2>
+    <div class="features">
+      <div class="feature-card">
+        <h3>Anonymous Reporting</h3>
+        <p>Protect your identity while ensuring your voice is heard.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Real‑time Tracking</h3>
+        <p>Check the status of every submission instantly.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Admin Dashboard</h3>
+        <p>Admins can assign, resolve, and export issues directly.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="submit" class="section">
+    <h2>Submit a New Complaint</h2>
+    <form id="complaintForm" class="complaint-form" action="submit_complaint.php" method="POST">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your full name" required />
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@domain.com" required />
+      </div>
+      <div class="form-group">
+        <label for="role">Role</label>
+        <select id="role" name="role" required>
+          <option value="student">Student</option>
+          <option value="faculty">Faculty</option>
+          <option value="staff">Staff</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="category">Category</label>
+        <select id="category" name="category" required>
+          <option value="academic">Academic</option>
+          <option value="facility">Facility</option>
+          <option value="administrative">Administrative</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input type="text" id="title" name="title" placeholder="Brief title" required />
+      </div>
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="5" placeholder="Provide detailed description" required></textarea>
+      </div>
+      <button type="submit" class="submit-button">Submit Complaint</button>
+      <p id="formMessage" class="status-message"></p>
+    </form>
+  </section>
+
+  <section id="track" class="section">
+    <h2>Track Your Complaint</h2>
+    <form id="trackForm" class="track-form" action="track_status.php" method="GET">
+      <div class="form-group">
+        <label for="ref">Reference Number</label>
+        <input type="text" id="ref" name="ref" placeholder="e.g., CMP-2026-001" required />
+      </div>
+      <button type="submit" class="submit-button">Check Status</button>
+    </form>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact & Support</h2>
+    <p>For urgent matters, call the campus helpline: <strong>+91 12345 67890</strong></p>
+    <p>Email: <a href="mailto:support@college.edu">support@college.edu</a></p>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2026 College Complaint & Issue Portal. All rights reserved.</p>
+  </footer>
+
+  <script src="portal.js"></script>
+</body>
+</html>
